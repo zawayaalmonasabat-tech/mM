@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دورة الفهم القرائي</title>
+<style>
+:root{--purple:#6842b8;--deep:#432078;--lav:#a78bea;--pink:#ffe8f7;--gold:#ffd65a;--ink:#3f176f}
+*{box-sizing:border-box}
+body{margin:0;font-family:Tahoma,Arial,sans-serif;background:linear-gradient(145deg,#8e72df,#6545b7 55%,#a88bea);color:white;min-height:100vh;overflow-x:hidden}
+.top{display:flex;justify-content:space-between;align-items:center;padding:18px 5vw;gap:12px}
+.brand{font-weight:bold;letter-spacing:.2px}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+button{border:0;border-radius:999px;padding:11px 19px;font-size:15px;font-weight:bold;cursor:pointer}
+.edit{background:#fff;color:var(--deep)}.save{background:var(--gold);color:#56348e}.nav{background:#fff;color:var(--deep);min-width:105px}
+main{width:min(1100px,92vw);margin:22px auto 36px}
+.slide{display:none;min-height:72vh;padding:clamp(24px,5vw,58px);border-radius:34px;background:linear-gradient(145deg,rgba(255,255,255,.20),rgba(255,255,255,.08));border:1px solid rgba(255,255,255,.48);box-shadow:0 22px 55px #32166b55;position:relative;overflow:hidden}
+.slide.active{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.slide:before,.slide:after{content:"";position:absolute;border:2px solid #ffdb69;border-radius:50%;width:300px;height:300px;opacity:.45}
+.slide:before{top:-220px;right:-100px}.slide:after{bottom:-245px;left:-110px}
+.content{position:relative;z-index:1;width:100%}
+.logo{width:100px;height:100px;border-radius:50%;margin:0 auto 22px;background:linear-gradient(135deg,#25b7b0,#3451b7);border:6px solid var(--gold);display:grid;place-items:center;font-size:48px;box-shadow:0 10px 25px #32166b55}
+.kicker{font-size:clamp(17px,2.5vw,24px);font-weight:bold;color:#fff;margin:0 0 14px}
+h1{font-size:clamp(36px,6vw,68px);line-height:1.35;margin:8px 0 20px;color:#fff;text-shadow:0 4px 0 #4b2a8a}
+.subtitle{display:inline-block;background:var(--pink);color:var(--ink);border-radius:28px;padding:18px 32px;font-size:clamp(22px,3vw,34px);font-weight:bold;box-shadow:0 12px 25px #32166b40}
+.details{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;width:min(780px,100%);margin:34px auto 0}
+.detail{background:#59319a;border:1px solid #ffffff66;border-radius:22px;padding:18px 14px}
+.detail small{display:block;color:#f8eaff;font-size:15px;margin-bottom:9px}
+.detail strong{display:block;font-size:clamp(17px,2.4vw,23px);line-height:1.5}
+.school{margin-top:18px;background:#512b91;border-radius:18px;padding:13px 22px;font-size:clamp(17px,2.2vw,22px);font-weight:bold}
+.section-title{font-size:clamp(30px,5vw,48px);margin:0 0 25px;color:#fff}
+.panel{background:#fff0fb;color:var(--ink);border-radius:28px;padding:clamp(22px,4vw,42px);font-size:clamp(19px,2.6vw,27px);line-height:1.9;max-width:850px;margin:auto;box-shadow:0 12px 30px #32166b35}
+.panel ul{margin:0;padding-right:1.2em;text-align:right}
+.hint{font-size:13px;color:#f5eaff;margin-top:22px}
+.footer{display:flex;justify-content:center;align-items:center;gap:12px;padding:0 0 30px}
+.counter{font-weight:bold;min-width:70px;text-align:center}
+[contenteditable="true"]{outline:2px dashed #ffd65a;outline-offset:5px;border-radius:5px}
+body:not(.editing) [contenteditable="true"]{outline:none}
+@media(max-width:650px){.top{align-items:flex-start;flex-direction:column}.details{grid-template-columns:1fr}.slide{min-height:75vh;border-radius:24px}.subtitle{padding:14px 18px}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand">✦ عرض الدورة التدريبية</div>
+  <div class="actions">
+    <button class="edit" id="editBtn" onclick="toggleEdit()">تعديل المعلومات</button>
+    <button class="save" onclick="saveEdits()">حفظ التعديلات</button>
+  </div>
+</header>
+<main>
+  <section class="slide active">
+    <div class="content">
+      <div class="logo">📖</div>
+      <p class="kicker">✦ دورة تدريبية ✦</p>
+      <h1 contenteditable="false" data-key="title">الفهم القرائي</h1>
+      <div class="subtitle">رحلة نحو قراءة واعية وفهم أعمق</div>
+      <div class="details">
+        <div class="detail"><small>تنفيذ المعلمة</small><strong contenteditable="false" data-key="trainer">نوره عبداللطيف الثبيتي</strong></div>
+        <div class="detail"><small>مديرة المدرسة</small><strong contenteditable="false" data-key="principal">سمية الحارثي</strong></div>
+      </div>
+      <div class="school" contenteditable="false" data-key="school">الابتدائية السادسة والأربعون</div>
+      <p class="hint">يمكنك تعديل النصوص من زر «تعديل المعلومات» ثم الضغط على «حفظ التعديلات»</p>
+    </div>
+  </section>
+  <section class="slide">
+    <div class="content">
+      <h2 class="section-title" contenteditable="false" data-key="s2title">أهداف الدورة</h2>
+      <div class="panel" contenteditable="false" data-key="s2body">اكتبي هنا أهداف دورة الفهم القرائي، وما ترغبين أن تحققه المعلمات بنهاية الدورة.</div>
+    </div>
+  </section>
+  <section class="slide">
+    <div class="content">
+      <h2 class="section-title" contenteditable="false" data-key="s3title">محاور الدورة</h2>
+      <div class="panel" contenteditable="false" data-key="s3body">أضيفي هنا محاور الدورة التدريبية، ويمكنك كتابة كل محور في سطر مستقل.</div>
+    </div>
+  </section>
+  <section class="slide">
+    <div class="content">
+      <h2 class="section-title" contenteditable="false" data-key="s4title">التطبيقات والأنشطة</h2>
+      <div class="panel" contenteditable="false" data-key="s4body">أضيفي الأنشطة والتطبيقات العملية والأمثلة التي ستُعرض أثناء الدورة.</div>
+    </div>
+  </section>
+  <section class="slide">
+    <div class="content">
+      <h2 class="section-title" contenteditable="false" data-key="s5title">شكرًا لحضوركن</h2>
+      <div class="panel" contenteditable="false" data-key="s5body">شكرًا لمشاركتكن وتفاعلكن، مع تمنياتنا لكنّ بالتوفيق والإبداع.</div>
+    </div>
+  </section>
+</main>
+<div class="footer">
+  <button class="nav" onclick="move(-1)">السابق</button>
+  <span class="counter" id="counter">1 / 5</span>
+  <button class="nav" onclick="move(1)">التالي</button>
+</div>
+<script>
+const slides=[...document.querySelectorAll('.slide')];let current=0,editing=false;
+function show(){slides.forEach((s,i)=>s.classList.toggle('active',i===current));document.getElementById('counter').textContent=(current+1)+' / '+slides.length}
+function move(n){current=(current+n+slides.length)%slides.length;show()}
+function toggleEdit(){editing=!editing;document.body.classList.toggle('editing',editing);document.querySelectorAll('[data-key]').forEach(el=>el.contentEditable=editing?'true':'false');document.getElementById('editBtn').textContent=editing?'إنهاء التعديل':'تعديل المعلومات'}
+function saveEdits(){const data={};document.querySelectorAll('[data-key]').forEach(el=>data[el.dataset.key]=el.innerHTML);localStorage.setItem('readingCourseSite',JSON.stringify(data));if(editing)toggleEdit();alert('تم حفظ التعديلات على هذا الجهاز والمتصفح.')}
+(function load(){try{const data=JSON.parse(localStorage.getItem('readingCourseSite')||'{}');document.querySelectorAll('[data-key]').forEach(el=>{if(data[el.dataset.key]!==undefined)el.innerHTML=data[el.dataset.key]})}catch(e){}})();
+document.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')move(1);if(e.key==='ArrowRight')move(-1)});
+</script>
+</body>
+</html>
